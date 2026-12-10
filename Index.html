@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keto Manager – Product Performance Dashboard</title>
+<meta name="claude:search" content="Product analytics dashboard for Keto Manager, a keto diet and food-tracking app by Pixster Studio. Uses simulated sample data to show installs, activation funnel, daily active users, retention, PRO conversion and usability issues. Light lavender cards with a purple accent, like the app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAFAFD;--card:#F5F5FA;--line:#E4E4EF;--text:#1E2140;--muted:#6E7088;--brand:#7F85EE;--brand-soft:#E9EAFC;
+--green:#16A34A;--yellow:#D99A06;--red:#DC2626;--teal:#14B8A6;--orange:#F59E0B;--pink:#EC4899;--blue:#4F86F0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+.app{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:clamp(22px,4vw,30px);font-weight:800;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(18px,3vw,22px);font-weight:800;margin:0 0 4px}
+h3{font-size:16px;font-weight:800;margin:0 0 10px}
+.sub{color:var(--muted);font-size:14px}
+.head{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;padding-bottom:18px}
+.tools{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{border:0;background:transparent;color:var(--text);font:600 14px inherit;font-family:inherit;padding:9px 16px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--brand);color:#fff;font-weight:800}
+button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.note{display:inline-block;background:var(--brand-soft);color:#4A4FB8;font-weight:700;font-size:12.5px;padding:5px 12px;border-radius:999px}
+.meta{color:var(--muted);font-size:13px}
+section.sec{margin-top:36px}
+.q{color:var(--muted);font-size:15px;margin:0 0 16px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.kpi .lab{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--muted)}
+.kpi .val{font-size:34px;font-weight:800;line-height:1.15;margin:6px 0 2px}
+.kpi p{margin:0;font-size:13px;color:var(--muted)}
+.trend{font-size:12.5px;font-weight:700;margin-top:8px;display:inline-block}
+.up{color:var(--green)}
+.i{width:20px;height:20px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--muted);font:700 12px/1 inherit;font-family:inherit;cursor:help;padding:0;flex:none}
+.insight{background:var(--brand-soft);border-radius:16px;padding:14px 16px;font-size:14.5px;margin-top:14px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--muted);font-size:11px;font-family:inherit}
+.hit{fill:transparent;cursor:pointer}
+.hit:hover{fill:rgba(127,133,238,.18)}
+.fun{display:grid;grid-template-columns:130px 1fr 96px;gap:6px 12px;align-items:center;margin-bottom:12px;font-size:14px}
+.fun .bar{background:#fff;border:1px solid var(--line);border-radius:10px;height:34px;overflow:hidden}
+.fun .bar i{display:flex;align-items:center;padding-left:10px;height:100%;background:var(--brand);color:#fff;font-weight:800;font-size:13px;min-width:48px;border-radius:9px}
+.fun .st{color:var(--muted);font-size:12.5px;text-align:right}
+@media(max-width:560px){.fun{grid-template-columns:1fr 80px}.fun .bar{grid-column:1/-1;order:3}}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:6px}
+.mini div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.mini b{display:block;font-size:22px;font-weight:800}
+.mini span{font-size:12.5px;color:var(--muted)}
+.leg{display:grid;gap:8px;font-size:14px;font-weight:600}
+.leg div{display:flex;gap:8px;align-items:center}.leg em{margin-left:auto;font-style:normal;color:var(--muted)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.donut{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.donut svg{width:150px;flex:none}
+.chips{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:#fff;color:var(--text);font:600 13px inherit;font-family:inherit;border-radius:999px;padding:8px 14px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-weight:700;font-size:13px;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.tw{background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 10px;overflow:hidden}
+.pill{display:inline-flex;gap:6px;align-items:center;font-weight:700;font-size:12.5px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+@media(max-width:700px){thead{display:none}tr{display:block;padding:12px 4px;border-bottom:1px solid var(--line)}tr:last-child{border:0}td{display:block;padding:3px 8px;border:0}td::before{content:attr(data-l) ": ";color:var(--muted);font-weight:700;font-size:12.5px}}
+.foot{margin-top:36px;color:var(--muted);font-size:12.5px;text-align:center}
+#tip{position:fixed;z-index:30;background:var(--text);color:#fff;font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:10px;pointer-events:none;opacity:0;max-width:240px;transition:opacity .12s}
+#tip.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="head">
+  <div>
+    <h1>Keto Manager – Product Performance Dashboard</h1>
+    <div class="sub">Product Analytics | Pixster Studio</div>
+    <div class="meta" id="range" style="margin-top:6px"></div>
+  </div>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Date range">
+      <button data-n="7" aria-pressed="false">7 days</button>
+      <button data-n="30" aria-pressed="true">30 days</button>
+      <button data-n="90" aria-pressed="false">90 days</button>
+    </div>
+    <span class="note">Sample Data – Illustrative Dashboard</span>
+    <span class="meta">Last updated: 9 Dec 2026</span>
+  </div>
+</header>
+
+<section class="sec" style="margin-top:0">
+  <h2>Overall performance</h2>
+  <p class="q">The four numbers that summarize the product journey.</p>
+  <div class="grid g4" id="kpis"></div>
+</section>
+
+<section class="sec">
+  <h2>Are users discovering the app and getting started?</h2>
+  <p class="q">Each step shows how many users continue from the one before.</p>
+  <div class="grid g2">
+    <div class="card"><h3>User journey funnel</h3><div id="funnel"></div></div>
+    <div class="card"><h3>Getting started</h3><div class="mini" id="start"></div>
+      <div class="insight">The largest drop is between install and sign-up. Users who sign up mostly log a meal.</div></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>How are users using Keto Manager?</h2>
+  <p class="q">This section helps us understand which features users rely on to track their meals.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Daily active users</h3><div id="dau"></div></div>
+    <div class="card"><h3>Food logging methods</h3><div class="donut"><div id="donut"></div><div class="leg" id="leg"></div></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card kpi"><div class="lab">Average meals logged per active user per day</div><div class="val">2.3</div></div>
+    <div class="card kpi"><div class="lab">Average weekly active days per user</div><div class="val">4.1</div></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Are users coming back?</h2>
+  <p class="q">Cohort-based sample retention: the share of each install cohort active on that day.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Retention by day</h3><div id="ret"></div></div>
+    <div class="card kpi"><div class="lab">Users completing a 3-day tracking streak</div><div class="val">32%</div><p>Share of signed-up users who log food 3 days in a row.</p>
+      <div class="insight">Retention decreases over time. Improving the first few days of the food-logging experience could be worth investigating.</div></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Are users upgrading to PRO?</h2>
+  <p class="q">This section helps us understand whether users see enough value in the paid features to upgrade.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Upgrade metrics</h3><div class="mini" id="mon"></div>
+      <p class="meta" style="margin:12px 0 0">PRO conversion = PRO users ÷ installs. Paywall conversion = purchases ÷ paywall views.</p></div>
+    <div class="card"><h3 id="upt">New PRO users</h3><div id="pro"></div></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Where can we improve the user experience?</h2>
+  <p class="q">Issues found while testing the app, each with a metric that would show how big it is.</p>
+  <div class="chips" role="group" aria-label="Filter issues by status">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="Review" aria-pressed="false">Review</button>
+    <button data-f="Monitor" aria-pressed="false">Monitor</button>
+    <button data-f="Healthy" aria-pressed="false">Healthy</button>
+  </div>
+  <div class="tw"><table><thead><tr><th>Issue</th><th>Metric to monitor</th><th>Sample value</th><th>Why it matters</th></tr></thead><tbody id="issues"></tbody></table></div>
+</section>
+
+<section class="sec">
+  <h2>Areas worth investigating</h2>
+  <p class="q">These are observations and opportunities, not confirmed problems affecting every user.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Food logging</h3>Review voice input, meal selection and quick-entry behaviour.</div>
+    <div class="card"><h3>Dietary preferences</h3>Explore saving dietary and allergy preferences between sessions.</div>
+    <div class="card"><h3>Recipe discovery</h3>Make recipe filters easier to use and remember.</div>
+    <div class="card"><h3>Insights content</h3>Test whether short, contextual tips are more useful than longer articles.</div>
+  </div>
+</section>
+<p class="foot">All figures are simulated sample data created for an interview assessment. They are not real Pixster Studio or Keto Manager performance.</p>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+var $=function(i){return document.getElementById(i)},F=function(n){return Math.round(n).toLocaleString("en-US")};
+var PC=function(a,b){return parseFloat((a/b*100).toFixed(1))+"%"};
+var END=new Date(2026,11,9),MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var DT=function(k){var d=new Date(END);d.setDate(d.getDate()-(89-k));return d};
+var DS=function(d){return d.getDate()+" "+MON[d.getMonth()]};
+// fixed sample data (same on every load); installs for the last 30 days total exactly 10,000
+var INS=[],DAU=[],i,s=0;
+for(i=0;i<90;i++)INS.push(333+55*Math.sin(i*.9)+25*Math.sin(i*2.3+1));
+for(i=60;i<90;i++)s+=INS[i];
+for(i=0;i<90;i++)INS[i]=Math.round(i>=60?INS[i]*10000/s:INS[i]);
+for(i=60,s=0;i<89;i++)s+=INS[i];INS[89]=10000-s;
+for(i=0;i<90;i++){var w=DT(i).getDay();DAU.push(Math.round(2150+i*3.5+260*Math.sin(i/4.5)-(w==0||w==6?170:0)))}
+var R={su:.75,fm:.62,d2:.40,d7:.25,pro:.064,pw:.30};
+var METH=[["Manual Logging",40,"#7F85EE"],["Barcode Scanning",25,"#14B8A6"],["Voice Logging",20,"#F59E0B"],["Photo Logging",15,"#EC4899"]];
+var ISS=[["Voice Logging","Meal-slot correction rate","18%","Users may need to correct the meal category after using voice input.","Review"],
+["Quick Food Entry","Food-log completion rate","76%","Shows how many users successfully save food after starting an entry.","Monitor"],
+["Dietary Filters","Repeat filter application rate","35%","Indicates how often users need to reapply their preferences.","Review"],
+["Recipe Discovery","Recipe-to-diary conversion rate","22%","Shows how often users add a discovered recipe to their food diary.","Review"],
+["App Reliability","Crash-free sessions","99.2%","Helps monitor whether technical issues interrupt usage.","Healthy"]];
+var SC={Review:"var(--yellow)",Monitor:"var(--yellow)",Healthy:"var(--green)"};
+var N=30,FL="all";
+
+function info(t){return '<button class="i" data-t="'+t+'" aria-label="'+t+'">i</button>'}
+function line(vals,labs){var W=620,H=220,L=40,B=24,T=10,mx=Math.ceil(Math.max.apply(0,vals)/500)*500,mn=Math.floor(Math.min.apply(0,vals)/500)*500;
+ var x=function(k){return L+k*(W-L-8)/Math.max(vals.length-1,1)},y=function(v){return T+(H-T-B)*(1-(v-mn)/(mx-mn))};
+ var g="",p="",h="",k;for(k=0;k<=3;k++){var v=mn+(mx-mn)*k/3;g+='<line x1="'+L+'" x2="'+W+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#E4E4EF"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+F(v)+'</text>'}
+ vals.forEach(function(v,k){p+=(k?"L":"M")+x(k).toFixed(1)+","+y(v).toFixed(1);h+='<circle class="hit" cx="'+x(k).toFixed(1)+'" cy="'+y(v).toFixed(1)+'" r="'+(vals.length>40?5:9)+'" data-t="'+labs[k]+": "+F(v)+' active users"/>'});
+ var xl=[0,Math.floor(vals.length/2),vals.length-1].map(function(k){return '<text x="'+x(k)+'" y="'+(H-4)+'" text-anchor="middle">'+labs[k].split(" ").slice(0,2).join(" ")+'</text>'}).join("");
+ return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Daily active users line chart">'+g+'<path d="'+p+'" fill="none" stroke="#7F85EE" stroke-width="2.5" stroke-linejoin="round"/>'+h+xl+'</svg>'}
+function bars(items,fmt,max,unit){var W=620,H=220,L=36,B=30,T=18,n=items.length,bw=Math.min(70,(W-L)/n*.6),o="";
+ [0,.5,1].forEach(function(f){var yy=T+(H-T-B)*(1-f);o+='<line x1="'+L+'" x2="'+W+'" y1="'+yy+'" y2="'+yy+'" stroke="#E4E4EF"/><text x="'+(L-6)+'" y="'+(yy+4)+'" text-anchor="end">'+fmt(max*f)+'</text>'});
+ items.forEach(function(it,k){var cx=L+(W-L)*(k+.5)/n,hh=(H-T-B)*it.v/max;
+  o+='<rect x="'+(cx-bw/2)+'" y="'+(H-B-hh)+'" width="'+bw+'" height="'+hh+'" rx="8" fill="#7F85EE" class="hit" style="fill:#7F85EE" data-t="'+it.l+": "+fmt(it.v)+(unit||"")+'"/><text x="'+cx+'" y="'+(H-B-hh-5)+'" text-anchor="middle" style="fill:#1E2140;font-weight:700">'+fmt(it.v)+'</text><text x="'+cx+'" y="'+(H-8)+'" text-anchor="middle">'+it.l+'</text>'});
+ return '<svg viewBox="0 0 '+W+' '+H+'" role="img">'+o+'</svg>'}
+
+function render(){
+ var I=0,k,ins=INS.slice(90-N);ins.forEach(function(v){I+=v});
+ var su=Math.round(I*R.su),fm=Math.round(I*R.fm),d2=Math.round(I*R.d2),d7=Math.round(I*R.d7),pro=Math.round(I*R.pro),pw=Math.round(I*R.pw);
+ var a=DS(DT(90-N)),b=DS(DT(89));
+ $("range").textContent="Last "+N+" days: "+a+" – "+b+" 2026";
+ var K=[["Total Installs",F(I),"New app installs in the period.","+6.2% vs previous period","Number of times the app was installed."],
+  ["First Meal Logged",PC(fm,I),"Installs that logged a first meal.","+2.0 pts vs previous period","First meals logged ÷ installs."],
+  ["Day-7 Retention",PC(d7,I),"Installs still active on day 7.","+1.0 pt vs previous period","Users active on day 7 ÷ installs in the cohort."],
+  ["PRO Conversion Rate",PC(pro,I),"Installs that became PRO users.","+0.4 pts vs previous period","PRO users ÷ installs."]];
+ $("kpis").innerHTML=K.map(function(c){return '<div class="card kpi"><div class="lab">'+c[0]+info(c[4])+'</div><div class="val">'+c[1]+'</div><p>'+c[2]+'</p><span class="trend up">▲ '+c[3]+'</span></div>'}).join("");
+ var S=[["App Installs",I],["Sign-ups Completed",su],["First Meal Logged",fm],["Second Day Return",d2],["Day-7 Active Users",d7]];
+ $("funnel").innerHTML=S.map(function(r,k){return '<div class="fun"><span>'+r[0]+'</span><div class="bar"><i style="width:'+(r[1]/I*100)+'%" data-t="'+F(r[1])+' users ('+PC(r[1],I)+' of installs)">'+F(r[1])+'</i></div><span class="st">'+(k?PC(r[1],S[k-1][1])+" of previous":"Start")+'</span></div>'}).join("");
+ $("start").innerHTML='<div><b>'+PC(su,I)+'</b><span>Install-to-sign-up rate</span></div><div><b>'+PC(fm,su)+'</b><span>Sign-up-to-first-meal rate</span></div><div><b>8 min</b><span>Median time to first meal</span></div>';
+ var dv=DAU.slice(90-N),lb=dv.map(function(_,k){return DS(DT(90-N+k))});
+ $("dau").innerHTML=line(dv,lb);
+ var cir=2*Math.PI*40,off=0,seg="";METH.forEach(function(m){var l=cir*m[1]/100;seg+='<circle cx="50" cy="50" r="40" fill="none" stroke="'+m[2]+'" stroke-width="16" stroke-dasharray="'+(l-1.5)+' '+(cir-l+1.5)+'" stroke-dashoffset="'+(-off)+'" class="hit" style="fill:none;cursor:pointer" data-t="'+m[0]+": "+m[1]+'% of food logs"/>';off+=l});
+ $("donut").innerHTML='<svg viewBox="0 0 100 100" style="transform:rotate(-90deg)" role="img" aria-label="Food logging methods">'+seg+'</svg>';
+ $("leg").innerHTML=METH.map(function(m){return '<div><span class="dot" style="background:'+m[2]+'"></span>'+m[0]+'<em>'+m[1]+'%</em></div>'}).join("");
+ $("ret").innerHTML=bars([{l:"Day 1",v:40},{l:"Day 7",v:25},{l:"Day 14",v:18},{l:"Day 30",v:12}],function(v){return Math.round(v)+"%"},50,"% retained");
+ $("mon").innerHTML='<div><b>'+F(I-pro)+'</b><span>Free users</span></div><div><b>'+F(pro)+'</b><span>PRO users</span></div><div><b>'+PC(pro,I)+'</b><span>PRO conversion rate</span></div><div><b>'+F(pw)+'</b><span>Paywall views</span></div><div><b>'+PC(pro,pw)+'</b><span>Paywall-to-purchase</span></div>';
+ var bk=N==7?1:7,pr=[],c=0,j;for(j=0;j<N;j+=bk){var t=0,e=Math.min(j+bk,N);for(k=j;k<e;k++)t+=Math.round(ins[k]*R.pro);pr.push({l:bk==1?DS(DT(90-N+j)):"Wk "+(pr.length+1),v:t});c+=t}
+ var mx=Math.ceil(Math.max.apply(0,pr.map(function(x){return x.v}))/10)*10;
+ $("upt").textContent=bk==1?"New PRO users per day (free to paid)":"New PRO users per week (free to paid)";
+ $("pro").innerHTML=bars(pr,function(v){return Math.round(v)},mx,"")+'<p class="meta" style="margin:8px 0 0">Daily and weekly values add up to about '+F(pro)+' PRO users, rounding aside.</p>';
+ var rows=ISS.filter(function(r){return FL=="all"||r[4]==FL});
+ $("issues").innerHTML=rows.map(function(r){return '<tr><td data-l="Issue"><b>'+r[0]+'</b><br><span class="pill"><span class="dot" style="background:'+SC[r[4]]+';width:8px;height:8px"></span>'+r[4]+'</span></td><td data-l="Metric">'+r[1]+'</td><td data-l="Sample value"><b>'+r[2]+'</b></td><td data-l="Why it matters">'+r[3]+'</td></tr>'}).join("")||'<tr><td colspan="4">No issues in this group.</td></tr>';
+}
+document.querySelectorAll(".seg button").forEach(function(b){b.onclick=function(){N=+b.dataset.n;document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed",x==b)});render()}});
+document.querySelectorAll(".chips button").forEach(function(b){b.onclick=function(){FL=b.dataset.f;document.querySelectorAll(".chips button").forEach(function(x){x.setAttribute("aria-pressed",x==b)});render()}});
+var tip=$("tip");
+function show(e){var el=e.target.closest&&e.target.closest("[data-t]");if(!el){tip.classList.remove("on");return}
+ tip.textContent=el.getAttribute("data-t");tip.classList.add("on");
+ var r=el.getBoundingClientRect(),x=e.type=="focusin"?r.left+r.width/2:e.clientX,y=e.type=="focusin"?r.top:e.clientY;
+ tip.style.left=Math.max(8,Math.min(x-tip.offsetWidth/2,innerWidth-tip.offsetWidth-8))+"px";tip.style.top=Math.max(8,y-tip.offsetHeight-14)+"px"}
+["pointermove","pointerover","focusin"].forEach(function(ev){document.addEventListener(ev,show)});
+["focusout","pointerleave"].forEach(function(ev){document.addEventListener(ev,function(){tip.classList.remove("on")})});
+render();
+</script>
+</body>
+</html>
